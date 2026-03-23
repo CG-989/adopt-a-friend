@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { PawPrint, Menu, X } from "lucide-react";
+import { HashLink as Link } from "react-router-hash-link"
 
 interface NavbarProps {
   onLoginClick: () => void;
@@ -27,10 +28,10 @@ const Navbar = ({ onLoginClick }: NavbarProps) => {
   };
 
   const navLinks = [
-    { name: "Inicio", href: "#inicio" },
-    { name: "¿Quiénes Somos?", href: "#quienes-somos" },
-    { name: "Nuestros Amigos", href: "#nuestros-amigos" },
-    { name: "Blog", href: "#blog" },
+    { name: "Inicio", href: "/" }, //APUNTA A LA RAÍZ
+    { name: "¿Quiénes Somos?", href: "/#quienes-somos" }, //INFORMACIÓN DE LA PLATAFORMA
+    { name: "Nuestros Amigos", href: "/#nuestros-amigos" }, //INFORMACIÓN DE LOS ANIMALES
+    { name: "Blog", href: "/blog" }, //BLOG
   ];
 
   return (
@@ -48,13 +49,13 @@ const Navbar = ({ onLoginClick }: NavbarProps) => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className="text-foreground hover:text-primary transition-colors font-medium"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             {isAuthenticated ? (
               <Button onClick={handleLogout} variant="destructive" size="lg">
